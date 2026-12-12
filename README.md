@@ -6,6 +6,16 @@ A light, browser-local image-to-bead-pattern workbench. There are no runtime dep
 
 Use Node.js 18 or newer. From this directory, run `npm run dev`, then open http://127.0.0.1:4173. Run `npm test` for the pattern-engine checks. The `dist/` directory is the complete static application and can be hosted by any static web server. Open it through HTTP rather than double-clicking `index.html`, because the JavaScript uses ES modules.
 
+## Using the workbench
+
+- On desktop the workbench fills the window: the chart grows to the available space, and the setup and color panels scroll on their own.
+- Drop or paste (Ctrl+V) an image anywhere on the page to start a new pattern.
+- Hovering the chart shows a ring and row/column guides on the bead under the pointer, plus a live preview when painting or erasing.
+- Hover a color in the key to spotlight its beads in the chart. Double-click a color to paint with it.
+- Color edits (hex, symbol, name, code) apply live and can be undone.
+- When a setup change rebuilds the chart over manual edits, or you merge colors or clear progress, the toast offers **Undo**.
+- Press `?` for every shortcut. Highlights: `V B E I M` tools, Ctrl+scroll or `+ −` to zoom, `0` to fit, Space+drag or middle-drag to move, `1–9` and `[ ]` to choose colors, hold `F` to spotlight a color, `G`/`S` to toggle grid or symbols, Ctrl+S to save a project file.
+
 ## Features
 
 - Phone-first section navigation, a live setup preview, large touch targets, pan/pinch chart gestures, and a compact workbench with no intro banner.

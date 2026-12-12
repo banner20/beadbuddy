@@ -4,3 +4,4 @@ qa-*.js
 qa-*.mjs
 qa-*.png
 node_modules/
+.claude/

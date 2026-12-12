@@ -15,3 +15,108 @@ main{padding-top:18px}.mobile-only,.mobile-navigation{display:none}.source-actio
 @media(max-width:900px){.mobile-navigation button{font-size:.875rem}.tool-group button,.undo-group button{min-width:44px;min-height:44px}.display-options{padding-top:0;padding-bottom:0}.display-options label{min-height:44px}}@media(max-width:350px){.chart-toolbar{flex-wrap:wrap}.tool-group{width:100%;flex-basis:100%}.undo-group{margin-left:auto}.tool-group button{font-size:.8125rem}.chart-scroll{height:clamp(260px,calc(100dvh - 440px),500px)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{html,body{background:white!important}body>*{display:none!important}#print-root{display:block!important;color:#111;background:#fff;font-family:Arial,sans-serif}#print-root .print-page{break-after:page;page-break-after:always;padding:4mm}#print-root .print-page:last-child{break-after:auto}#print-root h1{font-size:22pt}#print-root h2{font-size:16pt;margin-bottom:10mm}#print-root p{font-size:10pt;line-height:1.6}#print-root .overview{max-width:170mm;max-height:180mm;display:block;margin:8mm auto;object-fit:contain}#print-root table{width:100%;border-collapse:collapse;font-size:10pt}#print-root td,#print-root th{text-align:left;padding:3mm;border-bottom:1px solid #ccc}#print-root .print-tile{max-width:175mm;max-height:235mm;display:block;margin:0 auto}#print-root .print-rows{columns:2;column-gap:10mm}#print-root .print-row{break-inside:avoid;font-size:9pt;line-height:1.6;padding:3mm 0;border-bottom:1px solid #ddd}#print-root .print-swatch{display:inline-block;width:4mm;height:4mm;vertical-align:middle;margin-right:2mm;border:1px solid #999;print-color-adjust:exact} @page{size:A4;margin:12mm}}
+
+/* ---- UX pass: workbench shell, chart interactions, live palette ---- */
+kbd{font:600 .6875rem/1 ui-monospace,Consolas,monospace;border:1px solid #d3ddd6;border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:#f7faf8;color:#4b6053}
+.nav-divider{width:1px;height:22px;background:var(--line);margin:0 4px}
+.icon-button{width:36px;padding-left:0;padding-right:0;font-weight:700}
+.save-status{display:inline-flex;align-items:center;gap:6px}
+.save-status::before{content:'';width:7px;height:7px;border-radius:50%;background:#7fb197}
+.save-status[data-state=saving]::before{background:#d8b45b}
+.save-status[data-state=warn]::before{background:#c7735f}
+
+/* setup */
+.settings.has-source .dropzone{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:10px 12px;gap:4px 8px}
+.settings.has-source .dropzone .upload-icon{font-size:1rem;line-height:1}
+.settings.has-source .dropzone small{display:none}
+.settings.has-source .dropzone>span:not(.upload-icon){font-size:.75rem}
+.settings.has-source .source-info{margin:12px 0 18px}
+#convert{background:#fff;color:var(--green);border-color:#c8d9cd}
+#convert:hover{background:var(--light)}
+
+/* chart toolbar */
+.tool-group button{display:inline-flex;align-items:center;gap:6px}
+.tool-group kbd{font-size:.625rem;padding:1px 4px;opacity:.6;border-bottom-width:1px}
+.tool-group button.active kbd{opacity:1;border-color:#b9d3c2;background:#fff}
+.tool-group [data-tool=paint]::before{content:attr(data-symbol);width:auto;min-width:18px;height:18px;border-radius:4px;color:var(--paint-ink,#fff);font-size:.625rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-right:0;padding:0 3px}
+.chart-toolbar .display-options{background:none;padding:0;gap:12px;margin-left:auto;margin-right:8px;flex-wrap:nowrap}
+.chart-toolbar .display-options label{font-size:.8125rem}
+.chart-wrap{position:relative;width:max-content;margin:0 auto}
+#chart-overlay{position:absolute;left:0;top:0;pointer-events:none;background:transparent;box-shadow:none}
+.chart-scroll.space-pan canvas,.chart-scroll[data-tool=inspect] #chart{cursor:grab}
+.chart-scroll.grabbing canvas{cursor:grabbing!important}
+.canvas-caption{align-items:center}
+.bead-location{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:550;white-space:nowrap}
+.caption-hint{color:#8a978f}
+
+/* palette */
+.palette-item{transition:border-color .12s,background .12s}
+.palette-item:hover .swatch{transform:scale(1.06)}
+.swatch{transition:transform .12s}
+details.color-editor summary{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.8125rem;font-weight:650;padding:2px 0;list-style:none}
+details.color-editor summary::-webkit-details-marker{display:none}
+details.color-editor summary::before{content:'▸';color:var(--muted);font-size:.75rem;margin-right:2px}
+details.color-editor[open] summary::before{content:'▾'}
+details.color-editor summary span{flex:1}
+details.color-editor summary small{font-size:.6875rem;font-weight:400;color:var(--muted)}
+details.color-editor[open] summary{margin-bottom:14px}
+
+/* toast with action */
+.toast{display:flex;align-items:center;gap:14px}
+.toast.visible{pointer-events:auto}
+.toast-action{background:transparent;border:1px solid #ffffff55;color:#fff;padding:5px 12px;font-size:.8125rem;border-radius:5px;flex-shrink:0}
+.toast-action:hover{background:#ffffff1f}
+
+/* drop overlay */
+.drop-overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#16332440;backdrop-filter:blur(2px);pointer-events:none}
+body.file-dragging .drop-overlay{display:flex}
+.drop-overlay>div{background:white;border:2px dashed var(--green);border-radius:16px;padding:36px 56px;text-align:center;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 60px #16332433}
+.drop-overlay span{font-size:2rem;color:var(--green);line-height:1}
+.drop-overlay strong{font-size:1.125rem}
+.drop-overlay small{color:var(--muted);font-size:.8125rem}
+
+/* shortcuts */
+.shortcuts-dialog{width:640px}
+.shortcut-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+.shortcut-grid h3{font-size:.75rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);margin:8px 0 8px}
+.shortcut-grid dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:.875rem;align-items:center}
+.shortcut-grid dt{white-space:nowrap}
+.shortcut-grid dd{margin:0;color:#4e6456}
+
+/* desktop: fixed workbench, nothing scrolls the page */
+@media(min-width:1191px){
+ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ .app-header{min-height:60px;padding:10px 24px;flex-shrink:0}
+ main{flex:1;min-height:0;width:100%;padding:14px 18px 16px;display:flex;flex-direction:column}
+ .workbench{flex:1;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+ .settings{overflow-y:auto;overscroll-behavior:contain}
+ .workspace{display:flex;flex-direction:column;min-height:0}
+ .project-title{padding:14px 20px 10px}
+ #chart-view:not([hidden]),#words-view:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
+ #source-view:not([hidden]){flex:1;overflow:auto;min-height:0}
+ .chart-stage{flex:1;min-height:0}
+ .chart-scroll{height:100%}
+ .row-list{flex:1;height:auto;min-height:0}
+ .pattern-stats{padding:10px 14px;flex-shrink:0}
+ .pattern-stats strong{font-size:.9375rem}
+ .pattern-stats span{margin-top:2px}
+ .pattern-notice{padding:8px 20px;flex-shrink:0}
+ .canvas-caption{padding:8px 20px}
+ .palette{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+ .palette>*{flex-shrink:0}
+ .palette-list{flex:1 1 auto;max-height:none;min-height:150px;margin-bottom:14px}
+ .page-footer{display:none}
+}
+@media(max-width:1500px) and (min-width:901px){.caption-hint{display:none}}
+@media(max-width:1350px) and (min-width:901px){.tool-group kbd{display:none}.chart-toolbar .display-options{gap:9px}}
+@media(max-width:900px){
+ .nav-divider,.tool-group kbd,.caption-hint,#shortcuts-open{display:none}
+ .chart-toolbar{flex-wrap:wrap}
+ .chart-toolbar .tool-group{flex-basis:100%}
+ .chart-toolbar .display-options{order:3;flex:1;margin:0;padding:2px 4px;gap:16px;justify-content:flex-start}
+ .chart-toolbar .undo-group{order:4}
+ .chart-toolbar{row-gap:2px}
+ .tool-group [data-tool=paint]::before{min-width:16px;height:16px}
+ .shortcut-grid{grid-template-columns:1fr}
+ .toast{justify-content:center}
+}
