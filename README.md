@@ -1,0 +1,39 @@
+# Beadpaper
+
+A light, browser-local image-to-bead-pattern workbench. There are no runtime dependencies, external fonts, image uploads, or conversion APIs.
+
+## Run locally
+
+Use Node.js 18 or newer. From this directory, run `npm run dev`, then open http://127.0.0.1:4173. Run `npm test` for the pattern-engine checks. The `dist/` directory is the complete static application and can be hosted by any static web server. Open it through HTTP rather than double-clicking `index.html`, because the JavaScript uses ES modules.
+
+## Features
+
+- PNG, JPEG, WebP, GIF (decoded frame), AVIF, and BMP input, up to 20 MB. Inputs are normalized to a maximum 2048-pixel edge for local processing.
+- Loom/square, brick stitch, flat even-count peyote, and square fuse-bead layouts with stitch-specific bead geometry.
+- Live bead width, color limit, brightness, contrast, background removal, image fit, and custom bead-dimension controls. Setup changes are debounced by 180 ms and can be undone.
+- Deterministic weighted color clustering, optional background-color removal, transparent empty cells, and custom color symbols, names, and stock codes.
+- Paint, erase, pick, and inspect tools; individual or row-based completion marks; undo and redo.
+- A text row chart, including the combined first two peyote stitch rows and alternating later stitch passes.
+- Local IndexedDB autosave and a portable JSON project format containing the chart, palette, completion marks, settings, and normalized source image.
+- Labeled PNG and SVG charts, CSV inventory with a 10% spare allowance, a plain-text row chart, and print/PDF pages with an overview, key, chart tiles, and row lists.
+- A sourced stitch guide and connectivity notices for disconnected regions and shaped patterns.
+
+## Pattern conventions
+
+Coordinates are 1-based from the image's top left. Brick rows alternate a half-bead horizontal offset. Peyote columns alternate a half-bead vertical offset, with the leftmost foundation bead half a bead lower than its neighbor. The initial pickup runs left to right through the first bead in every column. The first return pass fills the next bead in columns 2, 4, 6, ... from right to left; the next pass fills columns 1, 3, 5, ... from left to right. This convention keeps the foundation pickup, chart geometry, and written chart consistent.
+
+Empty positions appear as dots in row lists. Those positions must not be picked up as beads. Charts with empty areas and changing outlines require the maker to plan shaping, turns, joins, and separate starts. The converter generates bead placement and chart-reading order, not a complete construction or thread-path tutorial. See [RESEARCH.md](RESEARCH.md) for the research and scope decisions.
+
+## Data and limitations
+
+Image conversion and saved patterns stay in the visitor's browser. On the hosted Site, platform sign-in controls access to the page; it is independent of the browser-local conversion engine. Clearing browser storage removes local autosaves. Download a project JSON to keep a durable copy or move between devices.
+
+Image colors are approximations, with no claimed exact supplier palette match. Nominal bead presets are estimates. Background removal removes matching pixels everywhere, including interior details. Source image symbols and printed charts are sampled as pixels, not recognized with OCR. Odd-count or multi-drop peyote, tubular work, herringbone, netting, RAW, bead crochet, fringe construction, and automatic thread paths are outside this release.
+
+## Files
+
+`dist/engine.js` contains pure geometry, quantization, row ordering, validation, export escaping, and connectivity analysis. `dist/app.js` handles image sampling, canvas rendering, UI, local storage, and exports. `tests/engine.test.mjs` covers the engine's behavioral invariants. `.openai/hosting.json` binds the deployed Site and static directory.
+
+## Verification
+
+The engine suite checks cell positions and hit testing across all four layouts, transparent color reduction, correct peyote foundation/return order, alternating row directions, empty positions, connectivity, JSON validation, XML escaping, and CSV formula protection. Browser QA covers image upload, expected bead counts, live controls, painting and erasing, undo/redo, individual and row progress, palette edits and merging, all five download formats, project reopening, autosave restoration, a 390px mobile layout, and print/PDF rendering. Print pages are visually inspected after rendering.

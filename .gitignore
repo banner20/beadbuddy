@@ -1,0 +1,6 @@
+.playwright-cli/
+output/
+qa-*.js
+qa-*.mjs
+qa-*.png
+node_modules/
