@@ -38,7 +38,7 @@ export function analyze(p){
  const gaps=p.cells.some(c=>c===-1);return {total:occupied.size,components,gaps};
 }
 export function validateProject(raw){
- if(!raw||raw.format!=='beadpaper'||raw.version!==1)throw Error('This is not a supported Beadpaper project.');
+ if(!raw||raw.format!=='beadpaper'||raw.version!==1)throw Error('This is not a supported Beadbuddy project.');
  const p=raw.pattern;if(!p||!STITCHES[p.stitch]||!Number.isInteger(p.cols)||!Number.isInteger(p.rows)||p.cols<2||p.cols>160||p.rows<2||p.rows>200)throw Error('Invalid pattern dimensions.');
  if(p.stitch==='peyote'&&p.cols%2)throw Error('Even-count peyote needs an even number of columns.');
  if(!Number.isFinite(p.beadW)||!Number.isFinite(p.beadH)||p.beadW<.2||p.beadW>10||p.beadH<.2||p.beadH>10)throw Error('Invalid bead dimensions.');

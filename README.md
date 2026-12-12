@@ -1,4 +1,4 @@
-# Beadpaper
+# Beadbuddy
 
 A light, browser-local image-to-bead-pattern workbench. There are no runtime dependencies, external fonts, image uploads, or conversion APIs.
 
@@ -7,6 +7,9 @@ A light, browser-local image-to-bead-pattern workbench. There are no runtime dep
 Use Node.js 18 or newer. From this directory, run `npm run dev`, then open http://127.0.0.1:4173. Run `npm test` for the pattern-engine checks. The `dist/` directory is the complete static application and can be hosted by any static web server. Open it through HTTP rather than double-clicking `index.html`, because the JavaScript uses ES modules.
 
 ## Features
+
+- Phone-first section navigation, a live setup preview, large touch targets, pan/pinch chart gestures, and a compact workbench with no intro banner.
+- A crop-and-fit step before using custom images: free or fixed-ratio crops, draggable corners, pinch/slider zoom, rotation, flipping, reset, and grid-fit options. Crop cancellation preserves the current project. Existing source images can be cropped again.
 
 - A searchable 100-sample library: 20 cocktails, 12 bar tools, 8 football motifs, 20 club/national team shirts, 16 other sports, 16 fruits, and 8 extras. All artwork is original and code-drawn, with transparent backgrounds, conversion presets, and device-local favorites. Open `/#samples` to launch the library directly.
 
@@ -41,3 +44,5 @@ Image colors are approximations, with no claimed exact supplier palette match. N
 The engine suite checks cell positions and hit testing across all four layouts, transparent color reduction, correct peyote foundation/return order, alternating row directions, empty positions, connectivity, JSON validation, XML escaping, and CSV formula protection. Browser QA covers image upload, expected bead counts, live controls, painting and erasing, undo/redo, individual and row progress, palette edits and merging, all five download formats, project reopening, autosave restoration, a 390px mobile layout, and print/PDF rendering. Print pages are visually inspected after rendering.
 
 The sample-library browser checks render all 100 SVG sources and open every sample as a populated bead pattern. They also verify alias search, persisted favorites, empty search results, replacement cancellation/confirmation, mobile layout, and preservation of white beads. Team shirts are designs inspired by team colors and do not reproduce official crests.
+
+The Beadbuddy release keeps the original browser database and project format readable so existing projects remain available. New downloads use the `.beadbuddy.json` suffix. Phone QA checks 320, 360, 390, 430, 768, and 1280px layouts, crop cancellation and output dimensions, rotation/flip/fit, section navigation, live preview, and real touch-event pinch zoom.

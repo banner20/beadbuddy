@@ -18,7 +18,7 @@ export function installSampleLibrary(onChoose){
   list.querySelectorAll('[data-favorite]').forEach(b=>b.onclick=()=>{const id=b.dataset.favorite;if(favorites.has(id))favorites.delete(id);else favorites.add(id);saveFavorites();render();});
   list.querySelectorAll('[data-use]').forEach(b=>b.onclick=async()=>{const s=SAMPLES.find(s=>s.id===b.dataset.use);dialog.close();try{if(await onChoose(s)===false)dialog.showModal();}catch(error){dialog.showModal();document.getElementById('sample-result-count').textContent='Could not load this sample. Please try again.';console.error(error);}});
  }
- function open(){render();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;search.focus({preventScroll:true});}
+ function open(){render();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;if(!matchMedia('(max-width:900px)').matches)search.focus({preventScroll:true});}
  ['samples-open','reset-demo'].forEach(id=>document.getElementById(id).onclick=open);
  search.oninput=()=>{render();dialog.scrollTop=0;};document.getElementById('sample-sort').onchange=e=>{sort=e.target.value;render();dialog.scrollTop=0;};document.getElementById('sample-favorites').onclick=()=>{onlyFavorites=!onlyFavorites;render();dialog.scrollTop=0;};document.getElementById('sample-clear-filters').onclick=()=>{search.value='';category='all';onlyFavorites=false;render();dialog.scrollTop=0;};
  document.getElementById('sample-close').onclick=()=>dialog.close();
