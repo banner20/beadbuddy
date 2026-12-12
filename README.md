@@ -8,6 +8,8 @@ Use Node.js 18 or newer. From this directory, run `npm run dev`, then open http:
 
 ## Features
 
+- A searchable 100-sample library: 20 cocktails, 12 bar tools, 8 football motifs, 20 club/national team shirts, 16 other sports, 16 fruits, and 8 extras. All artwork is original and code-drawn, with transparent backgrounds, conversion presets, and device-local favorites. Open `/#samples` to launch the library directly.
+
 - PNG, JPEG, WebP, GIF (decoded frame), AVIF, and BMP input, up to 20 MB. Inputs are normalized to a maximum 2048-pixel edge for local processing.
 - Loom/square, brick stitch, flat even-count peyote, and square fuse-bead layouts with stitch-specific bead geometry.
 - Live bead width, color limit, brightness, contrast, background removal, image fit, and custom bead-dimension controls. Setup changes are debounced by 180 ms and can be undone.
@@ -32,8 +34,10 @@ Image colors are approximations, with no claimed exact supplier palette match. N
 
 ## Files
 
-`dist/engine.js` contains pure geometry, quantization, row ordering, validation, export escaping, and connectivity analysis. `dist/app.js` handles image sampling, canvas rendering, UI, local storage, and exports. `tests/engine.test.mjs` covers the engine's behavioral invariants. `.openai/hosting.json` binds the deployed Site and static directory.
+`dist/engine.js` contains pure geometry, quantization, row ordering, validation, export escaping, and connectivity analysis. `dist/samples.js` contains the sample catalog and original SVG artwork; `dist/library.js` handles search, filters, favorites, and the gallery. `dist/app.js` handles image sampling, canvas rendering, UI, local storage, and exports. `tests/engine.test.mjs` covers the engine's behavioral invariants. `.openai/hosting.json` binds the deployed Site and static directory.
 
 ## Verification
 
 The engine suite checks cell positions and hit testing across all four layouts, transparent color reduction, correct peyote foundation/return order, alternating row directions, empty positions, connectivity, JSON validation, XML escaping, and CSV formula protection. Browser QA covers image upload, expected bead counts, live controls, painting and erasing, undo/redo, individual and row progress, palette edits and merging, all five download formats, project reopening, autosave restoration, a 390px mobile layout, and print/PDF rendering. Print pages are visually inspected after rendering.
+
+The sample-library browser checks render all 100 SVG sources and open every sample as a populated bead pattern. They also verify alias search, persisted favorites, empty search results, replacement cancellation/confirmation, mobile layout, and preservation of white beads. Team shirts are designs inspired by team colors and do not reproduce official crests.
